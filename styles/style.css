@@ -157,8 +157,11 @@ p {
 }
 
 .site-nav a {
-    font-size: .92rem;
-    color: #0062ff;
+    padding: 14px 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    border-radius: 9px;
 }
 
 .site-nav a:hover,.site-nav a[aria-current=page] {
@@ -169,7 +172,7 @@ p {
     display: none;
     background: none;
     border: 0;
-    color: #fff;
+    color: #090a0c;
     padding: 10px;
 }
 
@@ -218,6 +221,7 @@ p {
     line-height: 1.25;
     border: 1px solid transparent;
     transition: transform .2s,background .2s,border-color .2s;
+    text-align: center;
 }
 
 .btn:hover {
@@ -459,6 +463,8 @@ p {
 
 .flip-inner {
     position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
     min-height: 285px;
     transition: transform .65s;
@@ -470,8 +476,8 @@ p {
 }
 
 .flip-face {
-    position: absolute;
-    inset: 0;
+    grid-area: 1 / 1;
+    min-width: 0;
     backface-visibility: hidden;
     border-radius: 18px;
     overflow: hidden;
@@ -797,7 +803,7 @@ p {
     }
 
     .brand-mark {
-        width: 100px;
+        width: clamp(140px, 42vw, 200px);
         height: auto;
     }
 
@@ -812,16 +818,16 @@ p {
     .site-nav {
         position: absolute;
         top: calc(100% + 8px);
-        left: 20px;
-        right: 20px;
+        left: 0;
+        right: 0;
         display: none;
         flex-direction: column;
         align-items: stretch;
-        gap: 0;
-        background: #16171b;
-        border: 1px solid #424047;
+        gap: 4px;
+        background: var(--surface);
+        border: 1px solid #72502b;
         border-radius: 18px;
-        padding: 8px;
+        padding: 10px;
         box-shadow: 0 20px 40px #0009;
     }
 
@@ -834,10 +840,12 @@ p {
         font-size: 1rem;
         border-radius: 9px;
     }
-
-    .site-nav a:hover {
-        background: #262326;
+    .site-nav a:hover,
+    .site-nav a[aria-current="page"] {
+        background: #2d2316;
+        color: var(--gold);
     }
+ 
 
     .nav-toggle {
         display: block;
@@ -897,7 +905,22 @@ p {
     }
 
     .service-art,.flip-inner {
-        min-height: 280px;
+        min-height: 288px;
+    }
+
+    .flip-back {
+        padding: 20px;
+        gap: 10px;
+    }
+
+    .flip-back p {
+        font-size: .95rem;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .flip-back h3 {
+        font-size: 1.25rem;
     }
 
     .service-desc {
