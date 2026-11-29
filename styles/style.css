@@ -357,9 +357,9 @@ p {
 
 .project-image img {
     height: 100%;
-    width: auto;
-    object-fit: cover;
-    object-position: top;
+    width: 100%;
+    object-fit: contain;
+    object-position: center;
 }
 
 .project-image .wide {
@@ -881,7 +881,8 @@ p {
     }
 
     .project-image {
-        height: 250px;
+        height: auto;
+        aspect-ratio: 16 / 10;
     }
 
     .contact-panel,.custom-card {
